@@ -12,6 +12,8 @@
 
 ### [Open the live app →](https://bigo47025.github.io/gta6-collectibles-tracker/)
 
+[![CI](https://github.com/Bigo47025/gta6-collectibles-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Bigo47025/gta6-collectibles-tracker/actions/workflows/ci.yml)
+
 </div>
 
 **Every collectible in Leonida, one clear plan.** Tick things off, see what still counts toward 100%, catch the missables before they vanish, and let the tracker suggest the smartest thing to grab next.
@@ -87,12 +89,24 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-It's plain HTML, CSS and JavaScript with no dependencies.
+It's plain HTML, CSS and JavaScript. The page has no runtime dependencies.
+
+## Tests
+
+The smoke test needs Node.js 20 or newer and Google Chrome. GitHub-hosted runners already include Chrome.
+
+```sh
+npm ci
+npm test
+```
+
+The test serves this folder, opens it in headless Chrome, and checks that the page loads, the console has no errors, and a ticked collectible is still marked after a reload. The [CI workflow](.github/workflows/ci.yml) runs that command on every push and every pull request. The badge at the top links to the latest result.
 
 ## Project structure
 
 ```text
 gta6-collectibles-tracker/
+├── .github/workflows/ci.yml  # smoke test on every push and pull request
 ├── assets/
 │   ├── css/  # styles
 │   │   ├── styles.css
@@ -109,9 +123,12 @@ gta6-collectibles-tracker/
 │   │   └── targets.png
 │   ├── hero.png  # README hero image
 │   └── social-preview.png  # 1280×640 link preview image
+├── tests/smoke.test.js  # page load, quiet console, saved progress
 ├── index.html  # the page (GitHub Pages serves it from the repo root)
 ├── LICENSE  # MIT
-└── README.md
+├── package.json  # npm test only; the page does not use it
+├── README.md
+└── ROADMAP.md
 ```
 
 ## Credits and sources
