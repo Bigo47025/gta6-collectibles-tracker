@@ -148,7 +148,7 @@
       if (c.custom && !c.total) pills.push('<span class="pill unc">Count unconfirmed</span>');
       if (c.missableCat || DATA.items.some((i) => i.cat === c.id && i.missable)) pills.push('<span class="pill miss">Has missables</span>');
       if (c.edition) pills.push(`<span class="pill info">${esc(c.edition)}</span>`);
-      return `<button class="card ringcard" data-cat="${esc(c.id)}" aria-label="${esc(c.name)}: ${f} of ${t} found. Open in checklist">${ring(f / t, Math.floor((f / t) * 100) + '%', '')}<span class="meta"><b>${esc(c.name)}</b><span class="muted small">${fmt(f)} / ${fmt(t)} ${esc(c.unit || 'items')}</span><span class="pills">${pills.join('')}</span></span></button>`;
+      return `<button class="card ringcard" data-cat="${esc(c.id)}" title="Open in checklist">${ring(f / t, Math.floor((f / t) * 100) + '%', '')}<span class="meta"><b>${esc(c.name)}</b><span class="muted small">${fmt(f)} / ${fmt(t)} ${esc(c.unit || 'items')}</span><span class="pills">${pills.join('')}</span></span></button>`;
     }).join('');
     $('#rings').onclick = (e) => { const b = e.target.closest('[data-cat]'); if (b) applyAct({ cat: b.dataset.cat, status: 'all', area: 'all', q: '', miss: false, need: false }); };
   }
