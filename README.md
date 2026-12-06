@@ -1,19 +1,22 @@
 <div align="center">
 
+<a href="https://bigo47025.github.io/gta6-collectibles-tracker/"><img src="docs/hero.png" alt="GTA 6 Collectibles Tracker screenshot" width="100%"></a>
+
 # GTA 6 Collectibles Tracker
 
-**Every collectible in Leonida, one clear plan.** Tick things off, see what still counts toward 100%, catch the missables before they vanish, and let the tracker suggest the smartest thing to grab next.
+**Track every sourced GTA 6 collectible with progress rings, filters, missable warnings and a next-best-grab planner.**
 
-[![Live](https://img.shields.io/badge/Live_app-GitHub_Pages-ff4f9a?style=flat-square)](https://bigo47025.github.io/gta6-collectibles-tracker/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-no_build_step-f7df1e?style=flat-square)](app.js)
-[![Data](https://img.shields.io/badge/Data-JSON-35d0c0?style=flat-square)](data/collectibles.json)
-[![License](https://img.shields.io/badge/Code-MIT-lightgrey?style=flat-square)](LICENSE)
+<a href="https://bigo47025.github.io/gta6-collectibles-tracker/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-f472b6?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
 
-**[Open the live tracker](https://bigo47025.github.io/gta6-collectibles-tracker/)** (works on a phone)
+### [Open the live app →](https://bigo47025.github.io/gta6-collectibles-tracker/)
 
 </div>
 
-![Overview: progress ring, chapter picker and the Next best grab panel](docs/overview.png)
+**Every collectible in Leonida, one clear plan.** Tick things off, see what still counts toward 100%, catch the missables before they vanish, and let the tracker suggest the smartest thing to grab next.
+
+**[Open the live tracker](https://bigo47025.github.io/gta6-collectibles-tracker/)** (works on a phone)
 
 ## What it does
 
@@ -26,10 +29,10 @@
 | **Backup** | Export or import your progress as JSON. It saves automatically in `localStorage`, with no account and no server. |
 
 <p>
-<img src="docs/targets.png" alt="100% target bars with markers" width="49%">
-<img src="docs/checklist.png" alt="Card checklist with set chips" width="49%">
+<img src="docs/screenshots/targets.png" alt="100% target bars with markers" width="49%">
+<img src="docs/screenshots/checklist.png" alt="Card checklist with set chips" width="49%">
 </p>
-<p><img src="docs/mobile.png" alt="Phone layout of Next best grab" width="32%"></p>
+<p><img src="docs/screenshots/mobile.png" alt="Phone layout of Next best grab" width="32%"></p>
 
 ## What's confirmed and what isn't
 
@@ -55,15 +58,6 @@ Everything lives in [`data/collectibles.json`](data/collectibles.json), so updat
 
 Categories carry `total`, `listed`, `need` (for 100%), `countStatus` and a `listNote` that explains any gap.
 
-## Sources
-
-- [GTA VI Field Guide: every collectible set](https://gtafieldguide.com/guides/collectibles/): item names, areas and missable notes (page checked Nov 23, 2026)
-- [PowerPyx: GTA 6 Collectible Guide (Progress Database)](https://www.powerpyx.com/gta-6-collectible-guide-progress-database/): category and set counts, cross-check
-- [GTABase: GTA 6 100% Completion Guide](https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist): 100% targets
-- [Rockstar Games: Grand Theft Auto VI out now](https://www.rockstargames.com/VI/out-now): release date and platforms
-
-All of them were read on December 6, 2026.
-
 ## Run it locally
 
 ```bash
@@ -81,3 +75,57 @@ It's plain HTML, CSS and JavaScript with no dependencies.
 ---
 
 **Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.** Grand Theft Auto and related names are trademarks of their owners. No official art or logos are used. Code is under the [MIT License](LICENSE).
+
+## Tech
+
+- JavaScript
+- JSON data
+- No build step, no framework, no server: static files on GitHub Pages
+
+## Run locally
+
+```sh
+git clone https://github.com/Bigo47025/gta6-collectibles-tracker.git
+cd gta6-collectibles-tracker
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Project structure
+
+```text
+gta6-collectibles-tracker/
+├── assets/
+│   ├── css/  # styles
+│   │   ├── styles.css
+│   │   └── theme.css
+│   └── js/  # app code
+│       └── app.js
+├── data/  # data files the app reads
+│   └── collectibles.json
+├── docs/
+│   ├── screenshots/  # screenshots used in this README
+│   │   ├── checklist.png
+│   │   ├── mobile.png
+│   │   ├── overview.png
+│   │   └── targets.png
+│   ├── hero.png  # README hero image
+│   └── social-preview.png  # 1280×640 link preview image
+├── index.html  # the page (GitHub Pages serves it from the repo root)
+├── LICENSE  # MIT
+└── README.md
+```
+
+## Credits and sources
+
+### Sources
+
+- [GTA VI Field Guide: every collectible set](https://gtafieldguide.com/guides/collectibles/): item names, areas and missable notes (page checked Nov 23, 2026)
+- [PowerPyx: GTA 6 Collectible Guide (Progress Database)](https://www.powerpyx.com/gta-6-collectible-guide-progress-database/): category and set counts, cross-check
+- [GTABase: GTA 6 100% Completion Guide](https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist): 100% targets
+- [Rockstar Games: Grand Theft Auto VI out now](https://www.rockstargames.com/VI/out-now): release date and platforms
+
+All of them were read on December 6, 2026.
+
+## License
+
+Released under the [MIT License](LICENSE).
