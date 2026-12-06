@@ -1,0 +1,11 @@
+{
+  "name": "gta6-collectibles-tracker",
+  "private": true,
+  "description": "Unofficial fan-made GTA 6 collectibles tracker.",
+  "scripts": {
+    "test": "node --test tests/smoke.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
