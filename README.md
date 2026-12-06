@@ -18,7 +18,7 @@
 
 **[Open the live tracker](https://bigo47025.github.io/gta6-collectibles-tracker/)** (works on a phone)
 
-## What it does
+## Features
 
 | Area | What you get |
 | --- | --- |
@@ -34,7 +34,9 @@
 </p>
 <p><img src="docs/screenshots/mobile.png" alt="Phone layout of Next best grab" width="32%"></p>
 
-## What's confirmed and what isn't
+## How it works
+
+### What's confirmed and what isn't
 
 The game launched on **November 19, 2026**. This tool only lists what public guides have confirmed, and it says so in the app when something isn't.
 
@@ -48,7 +50,7 @@ The game launched on **November 19, 2026**. This tool only lists what public gui
 - **Missable** flags come from source notes: magazine copies that disappear after Chapters 1, 2 and 3, the Chapter 1-only meditation, and the 1010 murals that PowerPyx marks missable.
 - Locations are given **by area only**. All descriptions are written fresh for this project. Open the source guides for exact spots.
 
-## Data
+### Data
 
 Everything lives in [`data/collectibles.json`](data/collectibles.json), so updating it is just a data change:
 
@@ -58,16 +60,7 @@ Everything lives in [`data/collectibles.json`](data/collectibles.json), so updat
 
 Categories carry `total`, `listed`, `need` (for 100%), `countStatus` and a `listNote` that explains any gap.
 
-## Run it locally
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-It's plain HTML, CSS and JavaScript with no dependencies.
-
-## Related
+### Related
 
 - [GTA 6 Completion Planner](https://github.com/Bigo47025/gta6-completion-planner): the full 100% checklist and an "I have 45 minutes" session planner
 - [GTA 6 Garage Tracker](https://github.com/Bigo47025/gta6-garage-tracker): log, scan and wishlist every vehicle
@@ -87,8 +80,14 @@ It's plain HTML, CSS and JavaScript with no dependencies.
 ```sh
 git clone https://github.com/Bigo47025/gta6-collectibles-tracker.git
 cd gta6-collectibles-tracker
-python3 -m http.server 8000   # then open http://localhost:8000
 ```
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+It's plain HTML, CSS and JavaScript with no dependencies.
 
 ## Project structure
 
